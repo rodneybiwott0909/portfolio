@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rodney Biwott | Developer & Data Scientist</title>
+<meta name="description" content="Portfolio of Rodney Biwott: machine learning models, data projects, APIs and full-stack web apps." />
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  const c = (v) => `rgb(var(--${v}) / <alpha-value>)`;
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: c('ink'), paper: c('paper'), paper2: c('paper2'), card: c('card'),
+          moss: c('moss'), mossdark: c('mossdark'), clay: c('clay'), slate: c('slate'), onaccent: c('onaccent'),
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        },
+      },
+    },
+  }
+</script>
+<style>
+  :root {
+    --ink: 28 31 27; --paper: 239 237 226; --paper2: 231 228 214; --card: 247 245 237;
+    --moss: 63 92 67; --mossdark: 44 66 48; --clay: 168 92 50; --slate: 91 95 86; --onaccent: 239 237 226;
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    --ink: 236 233 222; --paper: 20 23 20; --paper2: 30 35 30; --card: 26 30 26;
+    --moss: 128 172 134; --mossdark: 122 168 128; --clay: 224 150 104; --slate: 164 169 156; --onaccent: 14 18 14;
+    color-scheme: dark;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: rgb(var(--paper)); transition: background .3s ease, color .3s ease; }
+  ::selection { background: rgb(var(--moss)); color: rgb(var(--paper)); }
+  :focus-visible { outline: 2px solid rgb(var(--clay)); outline-offset: 3px; }
+
+  .skip { position: absolute; left: -999px; top: 8px; z-index: 60; background: rgb(var(--mossdark)); color: rgb(var(--onaccent)); padding: 8px 14px; border-radius: 3px; }
+  .skip:focus { left: 8px; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .page-in { animation: pageIn .45s ease-out both; }
+  @keyframes wordIn { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
+  .word-in { display: inline-block; animation: wordIn .5s ease-out both; }
+
+  @keyframes drawLine { to { stroke-dashoffset: 0; } }
+  @keyframes nodeIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .match-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawLine 1.1s ease-out forwards; }
+  .match-node { opacity: 0; transform-box: fill-box; transform-origin: center; animation: nodeIn .4s ease-out forwards, bob 4s ease-in-out 1.6s infinite; }
+
+  @keyframes ping { 0% { transform: scale(1); opacity: .7; } 80%,100% { transform: scale(2.4); opacity: 0; } }
+  .ping { animation: ping 1.8s ease-out infinite; }
+
+  .card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: 0 12px 26px -14px rgb(var(--ink) / .35); border-color: rgb(var(--moss) / .6); }
+  .card-bar { transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+  .card:hover .card-bar, .card:focus-visible .card-bar { transform: scaleX(1); }
+  .motif { transition: transform .5s ease; }
+  .card:hover .motif { transform: scale(1.07); }
+  .link-grow { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .3s ease; }
+  .card:hover .link-grow, .link-grow:hover { background-size: 100% 2px; }
+
+  .m-line { stroke: rgb(var(--ink) / .4); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .m-clayline { stroke: rgb(var(--clay)); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .m-moss { fill: rgb(var(--moss)); }
+  .m-clay { fill: rgb(var(--clay)); }
+  .m-soft { fill: rgb(var(--ink) / .12); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    body, .card, .card-bar, .motif, .link-grow { transition: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .page-in, .word-in { animation: none; }
+    .match-line { animation: none; stroke-dashoffset: 0; }
+    .match-node { animation: none; opacity: 1; }
+    .ping { animation: none; display: none; }
+  }
+</style>
+</head>
+<body class="font-body text-ink">
+<a href="#main" class="skip" onclick="event.preventDefault(); document.getElementById('main').focus();">Skip to content</a>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+/* ============ EDIT THESE ============ */
+const CONFIG = {
+  name: "Rodney Biwott",
+  email: "rodneybiwott780@gmail.com",
+  phone: "0716967341",
+  phoneIntl: "+254716967341",
+  github: "",                            // add your profile URL here to show a GitHub link
+  linkedin: "",                          // paste your LinkedIn URL, or leave empty to hide it
+  location: "Kenya",
+};
+
+/* ============ PROJECT DATA ============ */
+// status: "live" (demo online) | "github" (repo public) | "soon" (repo not published yet)
+const PROJECTS = [
+  {
+    slug: "edupath", title: "EduPath Placement Bridge", category: "Full-stack web", status: "soon", flagship: true,
+    tagline: "Fair student placement for Kenya’s CBC Grade 9 to Senior Secondary transition.",
+    description: "A placement system that matches Grade 9 learners to senior schools using a modified Gale–Shapley deferred acceptance algorithm, with equity boosts so the outcome is fair as well as stable.",
+    highlights: [
+      "Equity boosts for disability, marginalised ethnicity, ASAL region and bursary status",
+      "Four role-specific portals: Admin, Junior School, Senior School and Student",
+      "Six-phase automated placement workflow",
+      "38-column CSV upload pipeline with validation",
+      "Account lockout and wrong-portal redirect enforcement",
+      "Evaluated on 90 students: 70% placement rate across three senior schools, with zero envy instances",
+    ],
+    stack: ["Python 3.12", "Django 5.0", "PostgreSQL 16", "Bootstrap 5.3", "JWT", "PuLP"],
+  },
+  {
+    slug: "churn", title: "Customer Churn Prediction", category: "Machine learning", status: "live",
+    tagline: "Which subscribers are about to leave, and why.",
+    description: "An end-to-end ML pipeline: exploratory analysis, feature engineering and a comparison of three models, served as an interactive churn-risk predictor.",
+    highlights: [
+      "6,000 synthetic subscription customers with a 25% churn rate",
+      "Logistic Regression, Random Forest and XGBoost compared on ROC-AUC, recall and F1",
+      "Best model: Logistic Regression, ROC-AUC about 0.78",
+      "Findings turned into retention recommendations (contract type, tech support, support-ticket load)",
+      "Streamlit app: enter a customer profile and get a churn probability",
+    ],
+    stack: ["Python", "pandas", "scikit-learn", "XGBoost", "Streamlit"],
+    repo: "https://github.com/rodneybiwott0909/-customer-churn-prediction",
+    demo: "https://odtuctapahkprpj4ez7jqm.streamlit.app/",
+  },
+  {
+    slug: "house-price", title: "House Price Predictor", category: "Machine learning", status: "live",
+    tagline: "A trained regression model behind a Flask API and a clean form.",
+    description: "Enter a property’s size, rooms, age, garage and location score and get an estimated price in Ksh.",
+    highlights: [
+      "Flask app with a JSON /predict endpoint and input validation",
+      "Pickled scikit-learn model loaded once at start-up",
+      "Deployed on Render with gunicorn",
+      "The demo runs on a free tier, so the first load after a quiet spell can take about a minute",
+    ],
+    stack: ["Python", "Flask", "scikit-learn", "NumPy", "gunicorn"],
+    repo: "https://github.com/rodneybiwott0909/House-Price-Prediction",
+    demo: "https://house-price-prediction-2-arog.onrender.com",
+  },
+  {
+    slug: "sanitation", title: "Kenya Sanitation Clusters", category: "Data analysis", status: "github",
+    tagline: "Which counties face the same sanitation gaps?",
+    description: "A capstone for the ElDoHub Data Science Program that clusters Kenyan counties by their level of sanitation access.",
+    highlights: [
+      "County-level sanitation access data for Kenya",
+      "Clustering to group counties with similar profiles",
+      "Built as the Month 6 capstone of the ElDoHub program",
+    ],
+    stack: ["Python", "Django"],
+    repo: "https://github.com/rodneybiwott0909/Kenya-Sanitation-Cluster",
+  },
+  {
+    slug: "jirani-connect", title: "Jirani Connect", category: "Full-stack web", status: "soon",
+    tagline: "A smart apartment listing and neighbourhood service hub.",
+    description: "A MERN-stack platform where tenants and landlords find apartments and the services around them.",
+    highlights: [
+      "Express and MongoDB API with JWT authentication",
+      "React frontend with separate pages for listings and services",
+      "Photo uploads for listings",
+    ],
+    stack: ["Node.js", "Express", "MongoDB", "React", "JWT"],
+  },
+  {
+    slug: "taskflow", title: "TaskFlow", category: "Full-stack web", status: "soon",
+    tagline: "A collaborative kanban board with drag-and-drop.",
+    description: "Boards, lists and cards you can drag between columns, with due dates, priority labels and shared membership.",
+    highlights: [
+      "New boards are seeded with To Do, In Progress and Done",
+      "Drag cards between lists with instant, optimistic updates",
+      "Card detail modal: description, due date and priority",
+      "Owners add members by email; JWT-secured API",
+    ],
+    stack: ["Node.js", "Express", "MongoDB", "React", "Vite"],
+  },
+  {
+    slug: "real-estate", title: "Real Estate Management System", category: "Full-stack web", status: "soon",
+    tagline: "Property management with a Django backend and React frontend.",
+    description: "A system for managing properties, currently in development.",
+    highlights: ["Django backend with a React and JavaScript frontend", "In active development"],
+    stack: ["Django", "React", "JavaScript"],
+  },
+  {
+    slug: "finance-tracker", title: "Finance Tracker", category: "Full-stack web", status: "soon",
+    tagline: "Personal budgeting, simplified.",
+    description: "An app for tracking income, spending and savings goals over time.",
+    highlights: [],
+    stack: ["Personal finance", "Budgeting"],
+  },
+  {
+    slug: "voting-system", title: "Voting System", category: "Full-stack web", status: "soon",
+    tagline: "One voter, one vote, with admin and voter portals.",
+    description: "A PHP and PostgreSQL voting app where admins manage voters and candidates and each voter can cast a single ballot.",
+    highlights: [
+      "Separate admin and voter logins",
+      "Duplicate voting prevented at the database level",
+      "PDO with prepared statements; vote recorded in a transaction",
+    ],
+    stack: ["PHP", "PostgreSQL", "PDO"],
+  },
+  {
+    slug: "churn-profit", title: "Churn: From Probabilities to Profit", category: "Machine learning", status: "github",
+    tagline: "Not just who will churn, but who is worth targeting.",
+    description: "Predicts which telecom customers will churn and decides who to target with a retention offer, using a calibrated model and a profit-optimal threshold instead of the default 0.5.",
+    highlights: [
+      "Baselines first: logistic regression vs HistGradientBoosting, with 5-fold stratified CV and a held-out test set (test AUC about 0.78)",
+      "Isotonic calibration, checked with reliability curves and the Brier score",
+      "Permutation importance and partial-dependence plots; top drivers are contract, tenure, support calls and monthly charges",
+      "Targeting the top 11% of customers at the profit-optimal threshold (0.29) gives about 2.2x the expected profit of the default 0.5 threshold",
+      "An honest finding: gradient boosting did not beat logistic regression on this synthetic data, so the real gain came from the decision threshold",
+    ],
+    stack: ["Python", "scikit-learn"],
+    repo: "https://github.com/rodneybiwott0909/01-customer-churn",
+  },
+  {
+    slug: "secure-notes-api", title: "Secure Notes API", category: "APIs & tools", status: "github",
+    tagline: "A production-minded REST API with its security decisions written down.",
+    description: "A FastAPI service with JWT authentication, strict per-user data isolation, role-based admin access, rate limiting, input validation, Docker and CI. Interactive docs are generated at /docs.",
+    highlights: [
+      "scrypt password hashing with a per-user salt and constant-time comparison",
+      "Login treats an unknown email and a wrong password identically, including timing, to prevent user enumeration",
+      "Other users’ notes return 404 rather than 403, so ids can’t be probed",
+      "Refuses to start without a strong JWT secret, and a test attempts SQL injection",
+      "Runs as a non-root user in Docker; trade-offs and next steps are documented in the README",
+    ],
+    stack: ["Python", "FastAPI", "JWT", "SQLite", "Docker"],
+    repo: "https://github.com/rodneybiwott0909/secure-notes-api",
+  },
+  {
+    slug: "realtime-chat", title: "Realtime Chat", category: "APIs & tools", status: "github",
+    tagline: "Multi-room chat over raw WebSockets, no frameworks.",
+    description: "Rooms, presence, message history, rate limiting, heartbeats and an auto-reconnecting browser client, all on Node.js and the ws library.",
+    highlights: [
+      "Heartbeat ping/pong terminates dead connections, so a closed laptop lid doesn’t leave ghost users",
+      "Per-connection sliding-window rate limit and a 4 KB frame cap",
+      "Usernames are unique per room; empty rooms are cleaned up and history is bounded",
+      "The client renders with text nodes, never innerHTML, so messages can’t inject HTML",
+      "Reconnects with exponential backoff; integration tests use real WebSocket clients",
+    ],
+    stack: ["Node.js", "WebSockets", "JavaScript"],
+    repo: "https://github.com/rodneybiwott0909/realtime-chat",
+  },
+  {
+    slug: "job-queue", title: "jobqueue", category: "APIs & tools", status: "github",
+    tagline: "A durable background job queue in plain Python.",
+    description: "A small, dependency-free queue with a concurrent worker pool on SQLite, showing the core ideas behind tools like Celery and Sidekiq.",
+    highlights: [
+      "Priorities, delayed jobs, and retries with exponential backoff before a dead-letter state",
+      "Atomic claiming, verified by a test where 6 threads race for 60 jobs and none runs twice",
+      "Crash recovery re-queues jobs stuck in running past a timeout",
+      "Graceful shutdown lets in-flight jobs finish; a CLI covers enqueue, work and stats",
+    ],
+    stack: ["Python", "SQLite"],
+    repo: "https://github.com/rodneybiwott0909/job-queue",
+  },
+  {
+    slug: "url-shortener", title: "URL Shortener API", category: "APIs & tools", status: "github",
+    tagline: "Short links with click tracking.",
+    description: "A URL shortening service built with Flask and SQLite, with random or custom codes and a stats endpoint.",
+    highlights: [
+      "Only http and https URLs are accepted, which blocks javascript: links",
+      "Cryptographically random codes from the secrets module, collision-checked",
+      "Custom codes with validation, reserved words and a 409 on conflict",
+      "Parameterised SQL throughout and an app factory for tests",
+    ],
+    stack: ["Python", "Flask", "SQLite"],
+    repo: "https://github.com/rodneybiwott0909/url-shortener",
+  },
+  {
+    slug: "task-api", title: "Task API", category: "APIs & tools", status: "github",
+    tagline: "A tidy Express REST API with tests and no extra dependencies.",
+    description: "A REST API for managing tasks with validation, filtering, JSON-file persistence and automated tests on Node’s built-in test runner.",
+    highlights: [
+      "Filter by done, priority or search text; proper 201, 204, 400 and 404 responses",
+      "createApp(dataFile) is a factory, so tests run against an isolated temp file",
+      "JSON error handler; next steps listed as SQLite or PostgreSQL, JWT and Docker",
+    ],
+    stack: ["Node.js", "Express"],
+    repo: "https://github.com/rodneybiwott0909/task-api",
+  },
+  {
+    slug: "log-analyzer", title: "Log Analyzer", category: "APIs & tools", status: "github",
+    tagline: "Turn a raw access log into a readable report.",
+    description: "A Python command-line tool that reports request counts, status-class breakdown, error rate, busiest IPs and paths, and the paths that fail most.",
+    highlights: [
+      "Streams line by line, so memory stays constant even on huge logs",
+      "Tolerates malformed lines and reports how many were skipped",
+      "Readable or JSON output so it can feed other tools; zero dependencies",
+    ],
+    stack: ["Python"],
+    repo: "https://github.com/rodneybiwott0909/log-analyzer",
+  },
+  {
+    slug: "file-organizer", title: "File Organizer", category: "APIs & tools", status: "github",
+    tagline: "Tidy a cluttered Downloads folder safely.",
+    description: "A command-line tool that sorts files into category folders, with a preview mode so nothing moves until you say so.",
+    highlights: [
+      "A --dry-run mode previews every change",
+      "Never overwrites: name clashes become file (1).ext",
+      "Skips hidden files and subfolders; unit-tested with temp directories",
+    ],
+    stack: ["Python"],
+    repo: "https://github.com/rodneybiwott0909/file-organizer",
+  },
+  {
+    slug: "habit-tracker", title: "Habit Tracker", category: "Front-end", status: "github",
+    tagline: "A 7-day check-in grid with streak counters.",
+    description: "Track daily habits in plain JavaScript with no build step.",
+    highlights: [
+      "Streak logic lives in a pure, unit-tested module, separate from the DOM code",
+      "A streak stays alive until the end of today, so you don’t lose it before you’ve had the chance to tick it",
+      "Date math uses calendar days, not milliseconds, which avoids daylight-saving bugs",
+      "Saves to localStorage with safe fallbacks and accessible labels",
+    ],
+    stack: ["JavaScript", "HTML", "CSS"],
+    repo: "https://github.com/rodneybiwott0909/habit-tracker",
+  },
+  {
+    slug: "expense-tracker", title: "Expense Tracker", category: "Front-end", status: "github",
+    tagline: "A lightweight expense tracker with CSV export.",
+    description: "Add and delete expenses, see a live summary and filter by category, all in vanilla HTML, CSS and JavaScript.",
+    highlights: [
+      "Live summary: total, entry count and top spending category",
+      "Export to CSV; data persists in the browser",
+      "Dark mode through prefers-color-scheme",
+      "XSS-safe rendering with textContent instead of innerHTML",
+    ],
+    stack: ["JavaScript", "HTML", "CSS"],
+    repo: "https://github.com/rodneybiwott0909/expense-tracker",
+  },
+  {
+    slug: "kuku-records", title: "Kuku Records", category: "Mobile", status: "github",
+    tagline: "An offline-first Android app that shows poultry farmers what each flock really costs.",
+    description: "Most Kenyan poultry farmers track their flocks in notebooks, or not at all, so many can’t say whether a flock made a profit. Kuku Records lets a farmer record daily work and every cost in a few taps, then turns those records into clear answers: is this flock making money, and what does one egg cost to produce? It’s built for everyone from backyard keepers to commercial farms, including older farmers and first-time smartphone users.",
+    highlights: [
+      "Flock batches for layers, broilers and improved or local kienyeji, each with an automatic Kenyan vaccination and deworming calendar",
+      "Daily records of eggs, broken eggs, feed given and deaths, plus feed purchases, price changes and stock on hand",
+      "Cost tracking across the whole cycle (chicks, medicine, labor, heating, transport and more), tagged to brooding, growing or laying",
+      "Batch reports: profit or loss, cost per egg, mortality, laying rate and feed per bird per day",
+      "Works fully offline and backs up to the cloud when the farmer signs in; several people can share one farm with an invite code",
+      "Made for all ages: large buttons and text, tap-to-count controls, three text sizes, and English or Kiswahili",
+      "Status: core app, Kiswahili, text sizes and cloud backup are built; an installable Android build for field testing with real farmers is next",
+    ],
+    stack: ["Expo", "React Native", "SQLite", "Supabase"],
+    repo: "https://github.com/rodneybiwott0909/kuku-records",
+  },
+];
+
+const MORE_REPOS = [];
+
+const FILTERS = ["All", "Machine learning", "Data analysis", "Full-stack web", "Front-end", "APIs & tools", "Mobile"];
+
+const SKILLS = [
+  { label: "Languages", items: ["Python", "JavaScript", "PHP", "SQL", "HTML/CSS"] },
+  { label: "Web and APIs", items: ["Django", "Flask", "FastAPI", "Node.js", "Express", "React", "Vite", "WebSockets"] },
+  { label: "Data and ML", items: ["pandas", "scikit-learn", "XGBoost", "PuLP", "Jupyter", "Streamlit"] },
+  { label: "Data stores and tools", items: ["PostgreSQL", "MongoDB", "SQLite", "Docker", "Git", "Render"] },
+];
+
+
+/* ============ HELPERS ============ */
+const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const STATUS_RANK = { live: 1, github: 2, soon: 3 };
+const rank = (p) => (p.flagship ? 0 : STATUS_RANK[p.status]);
+const sortProjects = (list) => [...list].sort((a, b) => rank(a) - rank(b));
+const btnFill = "inline-flex items-center bg-mossdark text-onaccent px-5 py-3 rounded-sm hover:bg-ink transition-colors text-sm font-medium";
+const btnLine = "inline-flex items-center border border-ink/25 px-5 py-3 rounded-sm hover:border-ink transition-colors text-sm font-medium";
+
+function useRoute() {
+  const read = () => (window.location.hash.replace(/^#\/?/, "") || "");
+  const [route, setRoute] = useState(read());
+  useEffect(() => {
+    const onChange = () => { setRoute(read()); window.scrollTo(0, 0); };
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, []);
+  return route;
+}
+
+function useTheme() {
+  const [theme, setTheme] = useState(document.documentElement.getAttribute("data-theme") || "light");
+  const toggle = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    setTheme(next);
+  };
+  return [theme, toggle];
+}
+
+function Reveal({ children, delay = 0, className = "" }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window) || reduceMotion()) { el.classList.add("in"); return; }
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { el.classList.add("in"); io.disconnect(); }
+    }, { threshold: 0.12 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
+}
+
+function CountUp({ to, suffix = "" }) {
+  const [n, setN] = useState(reduceMotion() ? to : 0);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (reduceMotion()) return;
+    const el = ref.current;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      const start = performance.now();
+      const tick = (t) => {
+        const p = Math.min((t - start) / 900, 1);
+        setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.5 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [to]);
+  return <span ref={ref}>{n}{suffix}</span>;
+}
+
+/* ============ VISUALS ============ */
+function Motif({ category }) {
+  const props = { viewBox: "0 0 200 96", preserveAspectRatio: "xMidYMid slice", className: "w-full h-full", "aria-hidden": "true" };
+  if (category === "Machine learning") {
+    const dots = [[28,66],[48,72],[66,52],[88,60],[108,44],[128,48],[146,28],[168,32]];
+    return (
+      <svg {...props}>
+        <path className="m-clayline" d="M20 78 L62 60 L102 50 L142 34 L182 20" />
+        {dots.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="4" className={i % 3 === 0 ? "m-clay" : "m-moss"} />)}
+      </svg>
+    );
+  }
+  if (category === "Data analysis") {
+    const bars = [[30,40],[56,62],[82,28],[108,72],[134,48],[160,36]];
+    return (
+      <svg {...props}>
+        <line x1="16" y1="84" x2="184" y2="84" className="m-line" />
+        {bars.map(([x, h], i) => <rect key={i} x={x} y={84 - h} width="16" height={h} rx="2" className={i === 3 ? "m-clay" : "m-moss"} />)}
+      </svg>
+    );
+  }
+  if (category === "Front-end") {
+    const cells = [];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) cells.push([c, r]);
+    return (
+      <svg {...props}>
+        {cells.map(([c, r], i) => (
+          <rect key={i} x={32 + c * 20} y={22 + r * 20} width="14" height="14" rx="3"
+            className={(c + r * 2) % 5 === 0 ? "m-clay" : (c * 3 + r) % 4 === 0 ? "m-moss" : "m-soft"} />
+        ))}
+      </svg>
+    );
+  }
+  if (category === "APIs & tools") {
+    return (
+      <svg {...props}>
+        <line x1="40" y1="48" x2="100" y2="24" className="m-line" />
+        <line x1="40" y1="48" x2="100" y2="72" className="m-line" />
+        <line x1="100" y1="24" x2="160" y2="48" className="m-line" />
+        <line x1="100" y1="72" x2="160" y2="48" className="m-line" />
+        <circle cx="40" cy="48" r="7" className="m-moss" />
+        <circle cx="100" cy="24" r="7" className="m-clay" />
+        <circle cx="100" cy="72" r="7" className="m-moss" />
+        <circle cx="160" cy="48" r="7" className="m-moss" />
+      </svg>
+    );
+  }
+  if (category === "Mobile") {
+    return (
+      <svg {...props}>
+        <rect x="76" y="8" width="48" height="80" rx="9" className="m-line" />
+        <rect x="84" y="20" width="32" height="10" rx="2" className="m-moss" />
+        <rect x="84" y="36" width="32" height="6" rx="2" className="m-soft" />
+        <rect x="84" y="46" width="22" height="6" rx="2" className="m-soft" />
+        <circle cx="100" cy="74" r="4" className="m-clay" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...props}>
+      <rect x="32" y="12" width="136" height="72" rx="5" className="m-line" />
+      <line x1="32" y1="26" x2="168" y2="26" className="m-line" />
+      <circle cx="42" cy="19" r="2.5" className="m-clay" />
+      <circle cx="51" cy="19" r="2.5" className="m-moss" />
+      <rect x="42" y="34" width="28" height="42" rx="2" className="m-soft" />
+      <rect x="78" y="34" width="80" height="12" rx="2" className="m-moss" />
+      <rect x="78" y="52" width="56" height="6" rx="2" className="m-soft" />
+      <rect x="78" y="64" width="68" height="6" rx="2" className="m-soft" />
+    </svg>
+  );
+}
+
+/* Bipartite matching graph: a nod to the Gale-Shapley matching in EduPath */
+function MatchGraph() {
+  const left = [40, 100, 160, 220];
+  const right = [70, 130, 190];
+  const pairs = [[0, 0, 0], [1, 1, 0.15], [2, 1, 0.3], [3, 2, 0.45]];
+  return (
+    <svg viewBox="0 0 320 260" className="w-full h-auto max-w-sm" aria-hidden="true">
+      {pairs.map(([l, r, d], i) => (
+        <line key={i} className="match-line" pathLength="1" x1="30" y1={left[l]} x2="290" y2={right[r]}
+          style={{ stroke: "rgb(var(--clay))", strokeWidth: 1.5, animationDelay: `${0.3 + d}s` }} />
+      ))}
+      {left.map((y, i) => (
+        <circle key={`l${i}`} className="match-node" cx="30" cy={y} r="7"
+          style={{ fill: "rgb(var(--moss))", animationDelay: `${i * 0.08}s, ${1.6 + i * 0.3}s` }} />
+      ))}
+      {right.map((y, i) => (
+        <circle key={`r${i}`} className="match-node" cx="290" cy={y} r="7"
+          style={{ fill: "rgb(var(--ink))", animationDelay: `${0.2 + i * 0.08}s, ${1.9 + i * 0.3}s` }} />
+      ))}
+    </svg>
+  );
+}
+
+/* ============ SMALL PIECES ============ */
+function StatusChip({ status }) {
+  const map = {
+    live: { text: "Live demo", dot: "bg-moss", pulse: true },
+    github: { text: "On GitHub", dot: "bg-clay", pulse: false },
+    soon: { text: "Repo coming soon", dot: "bg-slate/50", pulse: false },
+  };
+  const s = map[status];
+  return (
+    <span className="inline-flex items-center gap-2 text-xs text-slate">
+      <span className="relative flex h-2 w-2">
+        {s.pulse && <span className={`ping absolute inline-flex h-full w-full rounded-full ${s.dot}`}></span>}
+        <span className={`relative inline-flex h-2 w-2 rounded-full ${s.dot}`}></span>
+      </span>
+      {s.text}
+    </span>
+  );
+}
+
+function StackTags({ items, limit }) {
+  const shown = limit ? items.slice(0, limit) : items;
+  return (
+    <div className="flex flex-wrap gap-2">
+      {shown.map((t) => (
+        <span key={t} className="text-xs font-mono border border-ink/15 rounded-sm px-2 py-0.5 bg-paper/60">{t}</span>
+      ))}
+      {limit && items.length > limit && <span className="text-xs font-mono text-slate px-1 py-0.5">+{items.length - limit}</span>}
+    </div>
+  );
+}
+
+function ProjectCard({ p, delay = 0 }) {
+  return (
+    <Reveal delay={delay} className="h-full">
+      <a href={`#/projects/${p.slug}`} className="card relative flex h-full flex-col overflow-hidden border border-ink/15 bg-card rounded-sm">
+        <div className="h-24 bg-paper2 overflow-hidden border-b border-ink/10">
+          <div className="motif h-full"><Motif category={p.category} /></div>
+        </div>
+        <span className="card-bar absolute left-0 top-0 z-10 h-[3px] w-full bg-clay"></span>
+        <div className="flex flex-1 flex-col p-5">
+          <div className="flex items-center justify-between gap-3 mb-3">
+            <span className="text-xs font-mono text-slate">{p.flagship ? "Flagship" : p.category}</span>
+            <StatusChip status={p.status} />
+          </div>
+          <h3 className="font-display text-xl leading-snug mb-2">{p.title}</h3>
+          <p className="text-slate text-sm leading-relaxed mb-4">{p.tagline}</p>
+          <div className="mt-auto">
+            <StackTags items={p.stack} limit={4} />
+            <span className="link-grow inline-block mt-5 text-sm font-medium pb-0.5">View details</span>
+          </div>
+        </div>
+      </a>
+    </Reveal>
+  );
+}
+
+function SectionTitle({ children, sub }) {
+  return (
+    <div className="mb-10">
+      <h2 className="font-display text-3xl sm:text-4xl tracking-tight">{children}</h2>
+      {sub && <p className="mt-3 text-slate max-w-xl leading-relaxed">{sub}</p>}
+    </div>
+  );
+}
+
+/* ============ LAYOUT ============ */
+function Nav({ route }) {
+  const [open, setOpen] = useState(false);
+  const [theme, toggleTheme] = useTheme();
+  const links = [["Home", "#/", ""], ["Projects", "#/projects", "projects"], ["About", "#/about", "about"], ["Contact", "#/contact", "contact"]];
+  const active = (key) => (key === "" ? route === "" : route === key || route.startsWith(key + "/"));
+  const themeBtn = (
+    <button onClick={toggleTheme} aria-pressed={theme === "dark"}
+      className="text-xs border border-ink/20 rounded-full px-3 py-1.5 hover:border-ink transition-colors">
+      {theme === "dark" ? "Light mode" : "Dark mode"}
+    </button>
+  );
+  return (
+    <header className="fixed top-0 inset-x-0 z-30 backdrop-blur bg-paper/85 border-b border-ink/10">
+      <div className="max-w-5xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
+        <a href="#/" className="font-display text-lg tracking-tight">{CONFIG.name}</a>
+        <nav className="hidden sm:flex items-center gap-8 text-sm" aria-label="Main">
+          {links.map(([label, href, key]) => (
+            <a key={href} href={href} aria-current={active(key) ? "page" : undefined}
+              className={`pb-1 border-b-2 transition-colors ${active(key) ? "border-clay text-ink" : "border-transparent text-ink/60 hover:text-ink"}`}>
+              {label}
+            </a>
+          ))}
+          {themeBtn}
+        </nav>
+        <button className="sm:hidden text-sm border border-ink/20 rounded px-3 py-1" onClick={() => setOpen(!open)} aria-expanded={open}>Menu</button>
+      </div>
+      {open && (
+        <div className="sm:hidden border-t border-ink/10 px-6 pb-4 pt-2 flex flex-col gap-3 items-start">
+          {links.map(([label, href]) => (
+            <a key={href} href={href} className="py-1 text-ink/80" onClick={() => setOpen(false)}>{label}</a>
+          ))}
+          {themeBtn}
+        </div>
+      )}
+    </header>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="max-w-5xl mx-auto px-6 sm:px-10 py-10 border-t border-ink/10 text-sm text-slate flex flex-wrap items-center justify-between gap-4">
+      <span>Built by {CONFIG.name}.</span>
+      <nav className="flex gap-6" aria-label="Footer">
+        <a href="#/projects" className="hover:text-ink">Projects</a>
+        <a href="#/about" className="hover:text-ink">About</a>
+        <a href="#/contact" className="hover:text-ink">Contact</a>
+        {CONFIG.github && <a href={CONFIG.github} target="_blank" rel="noopener" className="hover:text-ink">GitHub</a>}
+      </nav>
+    </footer>
+  );
+}
+
+/* ============ PAGES ============ */
+function RotatingWord() {
+  const words = ["models that predict.", "web apps that ship.", "systems that stay fair.", "data into decisions."];
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reduceMotion()) return;
+    const t = setInterval(() => setI((x) => (x + 1) % words.length), 2600);
+    return () => clearInterval(t);
+  }, []);
+  return <span key={i} className="word-in text-moss">{words[i]}</span>;
+}
+
+function Spotlight() {
+  const p = PROJECTS.find((x) => x.slug === "edupath");
+  const metrics = [[70, "%", "placement rate"], [0, "", "envy instances"], [90, "", "students evaluated"], [4, "", "role portals"]];
+  return (
+    <Reveal>
+      <div className="grid md:grid-cols-[1.2fr,1fr] border border-ink/15 bg-card rounded-sm overflow-hidden">
+        <div className="p-8 sm:p-10">
+          <p className="text-xs font-mono text-clay mb-3">Flagship project</p>
+          <h3 className="font-display text-3xl tracking-tight mb-3">{p.title}</h3>
+          <p className="text-slate leading-relaxed mb-6">{p.description}</p>
+          <StackTags items={p.stack} />
+          <a href="#/projects/edupath" className={`${btnFill} mt-8`}>Read the case study</a>
+        </div>
+        <div className="grid grid-cols-2 bg-paper2 border-t md:border-t-0 md:border-l border-ink/10">
+          {metrics.map(([n, suffix, label], i) => (
+            <div key={label} className={`p-6 flex flex-col justify-center ${i % 2 === 0 ? "border-r border-ink/10" : ""} ${i < 2 ? "border-b border-ink/10" : ""}`}>
+              <div className="font-display text-4xl text-moss"><CountUp to={n} suffix={suffix} /></div>
+              <div className="text-sm text-slate mt-1">{label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+function Home() {
+  const live = PROJECTS.filter((p) => p.status === "live").length;
+  const techs = new Set(PROJECTS.flatMap((p) => p.stack)).size;
+  const featured = ["churn", "house-price", "secure-notes-api"].map((s) => PROJECTS.find((p) => p.slug === s));
+  return (
+    <div className="page-in">
+      <section className="max-w-5xl mx-auto px-6 sm:px-10 pt-36 pb-20 grid sm:grid-cols-[1.35fr,1fr] gap-12 items-center">
+        <div>
+          <p className="text-clay font-mono text-sm mb-4">{CONFIG.location} · Computer Science, Kabarak University</p>
+          <h1 className="font-display text-4xl sm:text-6xl leading-[1.08] tracking-tight">I build<br /><RotatingWord /></h1>
+          <p className="mt-6 text-lg text-slate max-w-md leading-relaxed">
+            {CONFIG.name}, a computer science student focused on machine learning and full-stack
+            development. I build predictive models, the applications that serve them, and the
+            systems around real data.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a href="#/projects" className={btnFill}>See the projects</a>
+            <a href="#/contact" className={btnLine}>Get in touch</a>
+          </div>
+        </div>
+        <div className="flex justify-center sm:justify-end"><MatchGraph /></div>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-6 sm:px-10 pb-16">
+        <div className="grid grid-cols-3 border-y border-ink/10 py-8 text-center">
+          {[["Projects", PROJECTS.length], ["Live demos", live], ["Technologies", techs]].map(([label, n]) => (
+            <Reveal key={label}>
+              <div className="font-display text-4xl sm:text-5xl text-moss"><CountUp to={n} /></div>
+              <div className="mt-1 text-sm text-slate">{label}</div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-6 sm:px-10 py-12">
+        <SectionTitle sub="A fairness-aware placement system, then two deployed models and a security-minded API.">Featured work</SectionTitle>
+        <Spotlight />
+        <div className="grid md:grid-cols-3 gap-6 mt-8">
+          {featured.map((p, i) => <ProjectCard key={p.slug} p={p} delay={i * 90} />)}
+        </div>
+        <Reveal><a href="#/projects" className="link-grow inline-block mt-8 text-sm font-medium pb-0.5">Browse all {PROJECTS.length} projects</a></Reveal>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-6 sm:px-10 pt-16 pb-24 border-t border-ink/10">
+        <SectionTitle>Toolbox</SectionTitle>
+        <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+          {SKILLS.map((g, i) => (
+            <Reveal key={g.label} delay={i * 70}>
+              <p className="text-sm text-slate mb-2">{g.label}</p>
+              <div className="flex flex-wrap gap-2">
+                {g.items.map((t) => (
+                  <span key={t} className="text-sm font-mono bg-paper2 border border-ink/10 rounded-sm px-2.5 py-1 hover:border-moss hover:text-moss transition-colors">{t}</span>
+                ))}
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+    </div>
+  );
+}
+
+function Projects() {
+  const [filter, setFilter] = useState("All");
+  const [q, setQ] = useState("");
+  const needle = q.trim().toLowerCase();
+  const match = (p) => !needle || [p.title, p.tagline, p.category, ...p.stack].join(" ").toLowerCase().includes(needle);
+  const list = sortProjects(PROJECTS.filter((p) => (filter === "All" || p.category === filter) && match(p)));
+  return (
+    <div className="page-in max-w-5xl mx-auto px-6 sm:px-10 pt-32 pb-20">
+      <SectionTitle sub="Machine learning, data analysis, APIs, tools and web apps. Open any card for the details.">Projects</SectionTitle>
+
+      <div className="sticky top-16 z-20 -mx-6 sm:-mx-10 px-6 sm:px-10 py-3 mb-8 bg-paper/90 backdrop-blur border-b border-ink/10">
+        <div className="flex flex-wrap items-center gap-3">
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)}
+            placeholder="Search projects or technologies" aria-label="Search projects"
+            className="w-full sm:w-64 border border-ink/20 bg-card rounded-sm px-3 py-2 text-sm placeholder:text-slate/70" />
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+            {FILTERS.map((f) => {
+              const count = f === "All" ? PROJECTS.length : PROJECTS.filter((p) => p.category === f).length;
+              const on = filter === f;
+              return (
+                <button key={f} aria-pressed={on} onClick={() => setFilter(f)}
+                  className={`text-sm px-3.5 py-1.5 rounded-full border transition-colors ${on ? "bg-mossdark text-onaccent border-mossdark" : "border-ink/20 hover:border-ink"}`}>
+                  {f} <span className={on ? "opacity-70" : "text-slate"}>{count}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <p className="mt-2 text-xs text-slate" aria-live="polite">Showing {list.length} of {PROJECTS.length}</p>
+      </div>
+
+      {list.length === 0 ? (
+        <div className="py-16 text-center text-slate">
+          <p>Nothing matches “{q}”.</p>
+          <button onClick={() => { setQ(""); setFilter("All"); }} className="link-grow mt-3 text-sm font-medium pb-0.5 text-ink">Clear search and filters</button>
+        </div>
+      ) : (
+        <div key={filter + needle} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {list.map((p, i) => <ProjectCard key={p.slug} p={p} delay={Math.min(i, 8) * 50} />)}
+        </div>
+      )}
+
+      {filter === "All" && !needle && MORE_REPOS.length > 0 && (
+        <Reveal className="mt-14 pt-8 border-t border-ink/10">
+          <p className="text-sm text-slate mb-3">Also on GitHub</p>
+          <div className="flex flex-wrap gap-3">
+            {MORE_REPOS.map((r) => (
+              <a key={r.name} href={`https://github.com/rodneybiwott0909/${r.name}`} target="_blank" rel="noopener" title={r.note || r.name}
+                className="text-sm font-mono border border-ink/15 rounded-sm px-3 py-1.5 hover:border-moss hover:text-moss transition-colors">{r.name}</a>
+            ))}
+          </div>
+        </Reveal>
+      )}
+    </div>
+  );
+}
+
+function ProjectDetail({ slug }) {
+  const idx = PROJECTS.findIndex((p) => p.slug === slug);
+  if (idx === -1) {
+    return (
+      <div className="page-in max-w-5xl mx-auto px-6 sm:px-10 pt-36 pb-20">
+        <p className="text-slate">That project doesn’t exist.</p>
+        <a href="#/projects" className="link-grow inline-block mt-4 text-sm font-medium pb-0.5">Back to projects</a>
+      </div>
+    );
+  }
+  const p = PROJECTS[idx];
+  const prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+  const next = PROJECTS[(idx + 1) % PROJECTS.length];
+  return (
+    <div className="page-in max-w-5xl mx-auto px-6 sm:px-10 pt-28 pb-20">
+      <a href="#/projects" className="link-grow inline-block text-sm text-slate pb-0.5 hover:text-ink">All projects</a>
+      <div className="mt-5 h-40 sm:h-52 bg-paper2 border border-ink/10 rounded-sm overflow-hidden"><Motif category={p.category} /></div>
+
+      <div className="mt-8 grid md:grid-cols-[1.6fr,1fr] gap-12">
+        <div>
+          <div className="flex items-center gap-4">
+            <span className="text-xs font-mono text-slate">{p.category}</span>
+            <StatusChip status={p.status} />
+          </div>
+          <h1 className="font-display text-4xl sm:text-5xl tracking-tight mt-3">{p.title}</h1>
+          <p className="mt-4 text-xl text-slate leading-relaxed">{p.tagline}</p>
+
+          <Reveal className="mt-10"><h2 className="font-display text-2xl mb-3">About this project</h2><p className="text-slate leading-relaxed">{p.description}</p></Reveal>
+
+          {p.highlights.length > 0 && (
+            <Reveal className="mt-10">
+              <h2 className="font-display text-2xl mb-4">Highlights</h2>
+              <ul className="space-y-3">
+                {p.highlights.map((h, i) => (
+                  <li key={h} className="flex gap-4 border border-ink/10 bg-card rounded-sm p-4 text-slate leading-relaxed">
+                    <span className="font-mono text-sm text-clay pt-0.5">{String(i + 1).padStart(2, "0")}</span><span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+        </div>
+
+        <aside className="md:sticky md:top-24 self-start space-y-6">
+          <div className="flex flex-col gap-3">
+            {p.demo && <a href={p.demo} target="_blank" rel="noopener" className={btnFill}>Open live demo</a>}
+            {p.repo && <a href={p.repo} target="_blank" rel="noopener" className={btnLine}>View the code</a>}
+            {!p.repo && <span className="inline-flex items-center text-sm text-slate border border-dashed border-ink/25 px-5 py-3 rounded-sm">Repository coming soon</span>}
+          </div>
+          <div className="border border-ink/15 bg-card rounded-sm p-5">
+            <p className="text-xs font-mono text-slate mb-3">Built with</p>
+            <StackTags items={p.stack} />
+          </div>
+        </aside>
+      </div>
+
+      <div className="mt-16 pt-8 border-t border-ink/10 grid sm:grid-cols-2 gap-6">
+        <a href={`#/projects/${prev.slug}`} className="group block">
+          <p className="text-sm text-slate mb-1">Previous project</p>
+          <span className="font-display text-xl link-grow pb-0.5 group-hover:text-moss">{prev.title}</span>
+        </a>
+        <a href={`#/projects/${next.slug}`} className="group block sm:text-right">
+          <p className="text-sm text-slate mb-1">Next project</p>
+          <span className="font-display text-xl link-grow pb-0.5 group-hover:text-moss">{next.title}</span>
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function About() {
+  return (
+    <div className="page-in max-w-5xl mx-auto px-6 sm:px-10 pt-36 pb-20">
+      <SectionTitle>About</SectionTitle>
+      <div className="grid sm:grid-cols-[1.4fr,1fr] gap-12">
+        <div className="space-y-5 text-slate leading-relaxed">
+          <Reveal><p>I am a computer science student at Kabarak University. My work sits where software engineering meets data: training models, evaluating how they perform, and putting them behind interfaces people can use.</p></Reveal>
+          <Reveal delay={80}><p>I am interested in problems where a sound algorithm and a fair process matter equally, such as placing learners into senior schools or identifying customers at risk of leaving. I build software that holds up on messy, real-world data.</p></Reveal>
+          <Reveal delay={160}><p>I treat testing, documentation and deployment as part of the work. My projects include written design decisions, automated tests and live deployments, so that others can run, review and trust what I build.</p></Reveal>
+        </div>
+        <Reveal delay={120}>
+          <div className="border border-ink/15 bg-card p-6 rounded-sm">
+            <p className="text-xs font-mono text-slate mb-1">Education</p>
+            <p className="font-display text-xl">Kabarak University</p>
+            <p className="text-sm text-slate">BSc Computer Science</p>
+          </div>
+        </Reveal>
+      </div>
+      <div className="mt-16">
+        <SectionTitle>Toolbox</SectionTitle>
+        <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+          {SKILLS.map((g) => (
+            <div key={g.label}>
+              <p className="text-sm text-slate mb-2">{g.label}</p>
+              <div className="flex flex-wrap gap-2">
+                {g.items.map((t) => <span key={t} className="text-sm font-mono bg-paper2 border border-ink/10 rounded-sm px-2.5 py-1">{t}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Contact() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(CONFIG.email); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch (e) {}
+  };
+  return (
+    <div className="page-in max-w-5xl mx-auto px-6 sm:px-10 pt-36 pb-24">
+      <SectionTitle sub="Open to internships and junior roles in software development and data science.">Get in touch</SectionTitle>
+      <div className="max-w-xl space-y-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <a href={`mailto:${CONFIG.email}`} className={btnFill}>{CONFIG.email}</a>
+          <button onClick={copy} className={btnLine}>{copied ? "Copied" : "Copy email"}</button>
+        </div>
+        {CONFIG.phone && (
+          <div className="flex flex-wrap items-center gap-3">
+            <a href={`tel:${CONFIG.phoneIntl}`} className={btnLine}>{CONFIG.phone}</a>
+            <a href={`https://wa.me/${CONFIG.phoneIntl.replace("+", "")}`} target="_blank" rel="noopener" className="link-grow text-sm font-medium pb-0.5">Message on WhatsApp</a>
+          </div>
+        )}
+        {(CONFIG.github || CONFIG.linkedin) && <div className="flex gap-6 text-sm pt-4">
+          {CONFIG.github && <a href={CONFIG.github} target="_blank" rel="noopener" className="link-grow pb-0.5">GitHub</a>}
+          {CONFIG.linkedin && <a href={CONFIG.linkedin} target="_blank" rel="noopener" className="link-grow pb-0.5">LinkedIn</a>}
+        </div>}
+      </div>
+    </div>
+  );
+}
+
+/* ============ APP ============ */
+function App() {
+  const route = useRoute();
+  useEffect(() => {
+    let t = "";
+    if (route.startsWith("projects/")) { const p = PROJECTS.find((x) => x.slug === route.split("/")[1]); t = p ? p.title + " | " : ""; }
+    else if (route === "projects") t = "Projects | ";
+    else if (route === "about") t = "About | ";
+    else if (route === "contact") t = "Contact | ";
+    document.title = t + CONFIG.name;
+  }, [route]);
+  let page;
+  if (route === "projects") page = <Projects />;
+  else if (route.startsWith("projects/")) page = <ProjectDetail slug={route.split("/")[1]} />;
+  else if (route === "about") page = <About />;
+  else if (route === "contact") page = <Contact />;
+  else page = <Home />;
+  return (
+    <>
+      <Nav route={route} />
+      <main id="main" tabIndex="-1" key={route} className="outline-none">{page}</main>
+      <Footer />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
